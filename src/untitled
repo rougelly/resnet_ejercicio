@@ -1,0 +1,87 @@
+import torch
+import torch.nn as nn
+import torch.optim as optim
+from tqdm import tqdm
+
+from src.models.cnn import SimpleCNN
+
+
+def train_model(config, train_loader, test_loader):
+
+    # --------------------------------------------------------
+    # DEVICE
+    # --------------------------------------------------------
+
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+
+    # --------------------------------------------------------
+    # MODEL
+    # --------------------------------------------------------
+
+    model = SimpleCNN(num_classes=config.get("num_classes", 2)).to(device)
+
+    # --------------------------------------------------------
+    # LOSS FUNCTION
+    # --------------------------------------------------------
+
+    if config["loss"] == "bce":
+        criterion = nn.CrossEntropyLoss()
+    else:
+        criterion = nn.CrossEntropyLoss()  # placeholder para futura focal loss
+
+    # --------------------------------------------------------
+    # OPTIMIZER
+    # --------------------------------------------------------
+
+    optimizer = optim.Adam(
+        model.parameters(),
+        lr=config["learning_rate"]
+    )
+
+    epochs = config["epochs"]
+
+    # --------------------------------------------------------
+    # TRAIN LOOP
+    # --------------------------------------------------------
+
+    for epoch in range(epochs):
+
+        model.train()
+
+        running_loss = 0
+
+        loop = tqdm(train_loader, desc=f"Epoch {epoch+1}/{epochs}")
+
+        for images, labels in loop:
+
+            images = images.to(device)
+            labels = labels.to(device)
+
+            optimizer.zero_grad()
+
+            outputs = model(images)
+
+            loss = criterion(outputs, labels)
+
+            loss.backward()
+            optimizer.step()
+
+            running_loss += loss.item()
+
+            loop.set_postfix(loss=loss.item())
+
+        avg_loss = running_loss / len(train_loader)
+
+        print(f"\nEpoch {epoch+1} - Loss: {avg_loss:.4f}")
+
+    # --------------------------------------------------------
+    # SAVE MODEL
+    # --------------------------------------------------------
+
+    save_path = config.get("save_model_path", "outputs/model.pth")
+
+    torch.save(model.state_dict(), save_path)
+
+    print(f"\nModelo guardado en: {save_path}")
+
+    return model

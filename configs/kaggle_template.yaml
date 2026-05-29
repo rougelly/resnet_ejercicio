@@ -1,0 +1,4 @@
+kaggle:
+  username: "TU_USUARIO"
+  key: "TU_API_KEY"
+  dataset: jehanbhathena/tire-texture-image-recognition
