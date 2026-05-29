@@ -6,7 +6,8 @@ Proyecto de clasificación de llantas dañadas usando Deep Learning.
 ## 1 Instalación
 
 pip install -r requirements.txt
-##2 Configurar credenciales de Kaggle
+
+## 2 Configurar credenciales de Kaggle
 
 Abre el archivo configs/kaggle_template.yaml y completa tus credenciales de Kaggle en las variables indicadas.
 
@@ -26,7 +27,10 @@ python main.py --config configs/cnn_baseline_1.yaml
 
 Ejemplos:
 
-python main.py --config configs/resnet_baseline.yaml python main.py --config configs/resnet_aug.yaml python main.py --config configs/resnet_balance.yaml python main.py --config configs/resnet_balance_aug.yaml
+python main.py --config configs/resnet_baseline.yaml
+python main.py --config configs/resnet_aug.yaml 
+python main.py --config configs/resnet_balance.yaml 
+python main.py --config configs/resnet_balance_aug.yaml
 
 Si trabajas en Google Colab o Jupyter Notebook, puedes ejecutarlo usando:
 
